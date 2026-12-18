@@ -1,0 +1,8 @@
+date=2026-12-18 00:57 PST
+engine=ollama
+command=env OLLAMA_HOST=127.0.0.1:11434 OLLAMA_CONTEXT_LENGTH=65536 ollama serve
+chip=Apple M5 Pro memory_gb=64 model_id=Mac17,8 macos=27.2.1
+power=AC Power swap=0.00M
+idle_gate=passed
+ollama version is 0.40.23
+after: swap=0.00M free_pct=35%

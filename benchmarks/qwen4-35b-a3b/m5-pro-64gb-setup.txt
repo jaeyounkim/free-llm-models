@@ -1,0 +1,38 @@
+Apple M5 Pro (20-core GPU), 64GB, Mac17,8, macOS 27.2.1, on AC power, 12/18/26 00:47 to 01:05 PST
+Same Mac, one engine at a time: each run starts a fresh server, waits until the GPU is idle
+(five 1 s samples under 15%), runs the client, then stops the server. No swap before or after any run.
+
+Script: m5-pro-64gb-engine_bench.sh (engine commands, idle gate, client call). Hardened after these runs: it now
+  fails on a server that never becomes ready or a GPU that never goes idle (all runs here passed both), picks the
+  refs/main snapshot, and writes ~ for the home path.
+Client: speed.py from incoai/splash dc47951, the same for every engine
+  python3 -I speed.py --engine <engine> http://127.0.0.1:<port>/v1 [model] --concurrency 1,4 --nonce 1218 --out <engine>.json
+  short case: 16 coding prompts, greedy (temperature 0), up to 1024 output tokens, thinking off, concurrency 1 and 4
+  long case: one prompt of about 33,170 tokens (each engine's tokenizer counts 33,169 to 33,172), 128 output tokens,
+    3 runs, then 3 replays of the same prompt (the replays show prompt caching)
+
+Model: Qwen4-35B-A3B
+  llama.cpp and Splash: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M (llama.cpp: revision 3260a77d from the Hugging Face cache;
+    Splash: its own installed copy of the same repo and quant, revision not logged)
+  Ollama: its own library model qwen4:35b-a3b (safetensors for its MLX engine, includes a DFlash2 draft model)
+  mlx-lm: mlx-community/Qwen4-35B-A3B-4bit-text (revision a273992c)
+
+Engines (installed with Homebrew):
+  Splash 1.8.2: splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M --port 8000 --max-memory 34G --max-context 1M --idle-release off --offline
+  Ollama 0.40.23 (the Homebrew version on 12/18/26; v0.40.24 was out on GitHub): OLLAMA_CONTEXT_LENGTH=65536 ollama serve
+    Thinking off needs Ollama's own switch: the client also sends {"reasoning_effort": "none"}
+    Server log: "starting mlx runner subprocess", "Draft model architecture" arch=DFlash2DraftModel
+  llama.cpp 1.2.0 (build 13368, commit 7b923e60a): llama-server --model <gguf> --port 9931 --ctx-size 65536
+    MTP run adds: --spec-type draft-mtp --spec-draft-n-max 2 (draft acceptance about 0.81 in the server log)
+  mlx-lm 0.32.2 (newest release): mlx_lm.server --model mlx-community/Qwen4-35B-A3B-4bit-text --port 8080
+    Not measured: every request failed (m5-pro-64gb-mlxlm.server.log, m5-pro-64gb-mlxlm.meta.txt). Server log:
+      ERROR - mlx_lm.server generation thread died: Model type qwen4_moe not supported.
+      ModuleNotFoundError: No module named 'mlx_lm.models.qwen4_moe'. Did you mean: 'mlx_lm.models.qwen3_moe'?
+
+Not run: oMLX (its Homebrew formula suggests --with-custom-kernel, which needs the full Xcode app; not installed),
+LM Studio (a desktop app that runs llama.cpp and MLX engines).
+
+Files per engine: m5-pro-64gb-<engine>.json (every request), .log (printed table), .server.log, .meta.txt
+Home directory paths are shortened to ~, the macOS temp folder to $TMPDIR.
+Line 1 of each .log is speed.py's fixed banner, kept verbatim; its "the same model file" does not hold for Ollama,
+which ran its own model build (see Model above).

@@ -1,0 +1,8 @@
+date=2026-12-18 00:47 PST
+engine=splash
+command=splash serve --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M --port 8000 --max-memory 34G --max-context 1M --idle-release off --offline
+chip=Apple M5 Pro memory_gb=64 model_id=Mac17,8 macos=27.2.1
+power=AC Power swap=0.00M
+idle_gate=passed
+Splash 1.8.2
+after: swap=0.00M free_pct=36%

@@ -1,0 +1,55 @@
+{
+ "label": "m5pro-64gb-standard-b",
+ "date": "2026-12-16 18:30 PST",
+ "speed_py_args": "--concurrency 1,4 --nonce m5p64b",
+ "chip": "Apple M5 Pro",
+ "hw_model": "Mac17,8",
+ "ram_gb": 64,
+ "macos": "27.2.1",
+ "splash_version": "Splash 1.8.2",
+ "serve_args": "--model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M --port 8000 --max-memory=36507222016 --max-context=1000000 --idle-release=off --sampling-default=temperature=1.0 --sampling-default=top_p=0.95 --sampling-default=top_k=20 --default-reasoning-effort=low",
+ "server_before": {
+  "memory_pressure": "normal",
+  "thermal_state": "nominal",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+  "kv_format": "int8",
+  "max_context_tokens": 1000000,
+  "memory_limit_bytes": 36507222016
+ },
+ "server_after": {
+  "memory_pressure": "normal",
+  "thermal_state": "fair",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+  "kv_format": "int8",
+  "max_context_tokens": 1000000,
+  "memory_limit_bytes": 36507222016
+ },
+ "mac_before": {
+  "power": "AC Power",
+  "lowpowermode": "0",
+  "swap_used": "0.00M",
+  "free_pct": "34%",
+  "other_rss_mb": "23137"
+ },
+ "mac_after": {
+  "power": "AC Power",
+  "lowpowermode": "0",
+  "swap_used": "0.00M",
+  "free_pct": "29%",
+  "other_rss_mb": "22910"
+ },
+ "idle_gate": "passed",
+ "draft": {
+  "drafted_tokens": 24698,
+  "accepted_tokens": 12414,
+  "acceptance": 0.503
+ },
+ "engine": {
+  "decode_output_tokens": 15611,
+  "lane_cycles": 3197,
+  "tokens_per_cycle": 4.88,
+  "decode_batches": 2072,
+  "single_lane_share": 0.819,
+  "ms_per_decode_batch": 29.58
+ }
+}

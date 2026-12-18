@@ -1,0 +1,19 @@
+# Hermes agent settings for a local Qwen4 server (Hermes docs: configuration and providers pages).
+#
+# Easiest: run `splash hermes`. It uses its own profile (~/.hermes/profiles/splash/config.yaml)
+# and rewrites model.default and model.context_length to the server's values on every launch,
+# so in that profile you only add the compression block below.
+#
+# Manual Hermes setup (custom OpenAI-compatible endpoint): use the whole file.
+# context_length must match the server's --max-context:
+#   24GB tier: 128000, 32GB: 200000, 48GB: 512000, 64GB and 128GB: 1000000.
+model:
+  provider: custom
+  base_url: http://127.0.0.1:8000/v1
+  api_key: local            # Splash has no auth by default; any value works
+  default: unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M   # must match the id from /v1/models
+  context_length: 1000000
+compression:
+  # Summarize when the conversation reaches this share of context_length.
+  # The source video uses 0.8 on a 64GB Mac (summarize at 800k, before its ~850k in-memory KV limit).
+  threshold: 0.8

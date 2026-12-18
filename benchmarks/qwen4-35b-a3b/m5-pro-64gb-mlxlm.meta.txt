@@ -1,0 +1,7 @@
+date=2026-12-18 00:56 PST
+engine=mlxlm
+command=mlx_lm.server --model mlx-community/Qwen4-35B-A3B-4bit-text --port 8080
+chip=Apple M5 Pro memory_gb=64 model_id=Mac17,8 macos=27.2.1
+power=AC Power swap=0.00M
+idle_gate=passed
+mlx-lm mlx-lm 0.32.2_2

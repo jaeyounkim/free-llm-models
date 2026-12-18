@@ -1,0 +1,7 @@
+Same Mac, one engine loaded at a time, the same model file, prompts and settings: stop each server before the next starts.
+Mac17,8 Apple M5 Pro
+splash: http://127.0.0.1:8000/v1 model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+| engine | case | c | ok | prompt tok | cached | output tok | TTFT ms | prefill tok/s | decode tok/s | aggregate tok/s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| splash | short | 1 | 32/32 | 206 | 0 | 402 | 141 | - | 194.0 ± 5.1 | - |
+wrote ~/qwen4-bench-2026-12-16/m5pro64-sampled.json

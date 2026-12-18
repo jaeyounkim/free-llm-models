@@ -1,0 +1,61 @@
+2026-12-18 00:55:49,308 - INFO - HTTP Request: GET https://huggingface.co/api/models/mlx-community/Qwen4-35B-A3B-4bit-text/revision/main "HTTP/1.1 200 OK"
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 2427.91it/s]
+2026-12-18 00:55:49,336 - ERROR - mlx_lm.server generation thread died: Model type qwen4_moe not supported.
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/utils.py", line 222, in _get_classes
+    arch = importlib.import_module(f"mlx_lm.models.{model_type}")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1394, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1358, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1247, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'mlx_lm.models.qwen4_moe'. Did you mean: 'mlx_lm.models.qwen3_moe'?
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/server.py", line 544, in _run_generate
+    self._generate()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/server.py", line 782, in _generate
+    self.model_provider.load_default()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/server.py", line 475, in load_default
+    self.load("default_model", None, "default_model")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/server.py", line 484, in load
+    self._load(*model_key)
+    ~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/server.py", line 436, in _load
+    model, tokenizer, config = load(
+                               ~~~~^
+        model_path,
+        ^^^^^^^^^^^
+    ...<3 lines>...
+        trust_remote_code=self.cli_args.trust_remote_code,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/utils.py", line 690, in load
+    model, config = load_model(
+                    ~~~~~~~~~~^
+        model_path,
+        ^^^^^^^^^^^
+    ...<2 lines>...
+        trust_remote_code=trust_remote_code,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/utils.py", line 474, in load_model
+    model_class, model_args_class = get_model_classes(config=config)
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/utils.py", line 225, in _get_classes
+    raise ValueError(msg) from e
+ValueError: Model type qwen4_moe not supported.
+/opt/homebrew/Cellar/mlx-lm/0.32.2_2/libexec/lib/python3.15/site-packages/mlx_lm/server.py:1894: UserWarning: mlx_lm.server is not recommended for production as it only implements basic security checks.
+  warnings.warn(
+2026-12-18 00:56:24,024 - INFO - Starting httpd at 127.0.0.1 on port 8080...
+127.0.0.1 - - [18/Dec/2026 00:56:25] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 00:56:30] "POST /v1/chat/completions HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 00:56:30] "POST /v1/chat/completions HTTP/1.1" 404 -

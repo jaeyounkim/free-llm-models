@@ -1,0 +1,30 @@
+AMD Ryzen AI Max+ 395, 128GB, Ubuntu 24.04.5 LTS (kernel 7.0.0-43), ROCm 7.14.0, 12/17
+GPU as reported by llama.cpp: AMD Radeon 8060S Graphics, gfx1151, 63214 MiB usable by the GPU
+
+llama.cpp v1.2.0 (commit 7b923e6), HIP build:
+  cmake -B build-hip -DGGML_HIP=ON -DGPU_TARGETS=gfx1151 -DCMAKE_BUILD_TYPE=Release
+  cmake --build build-hip -j
+
+Model: unsloth/Qwen4-35B-A3B-GGUF, UD-Q4_K_M (revision 3260a77d), two files, sha256 checked
+
+llama-bench (3 repetitions each):
+  llama-bench -m Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf -ngl 99 -fa 1 -p 512 -n 128 -d 0,4096,32768 -r 3
+
+Server (fresh server per run, one slot):
+  llama-server -m Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf -ngl 99 -fa on -c 131072 -np 1 --jinja \
+    --temp 1.0 --top-p 0.95 --top-k 20
+  MTP run adds: --spec-type draft-mtp --spec-draft-n-max 2
+
+Client: speed.py from incoai/splash dc47951 (greedy: the client sends temperature 0)
+  python3 speed.py --engine <label> http://127.0.0.1:<port>/v1 --concurrency 1 --nonce <label> --out <label>.json
+
+Server log lines:
+  ggml_cuda_init: found 1 ROCm devices (Total VRAM: 63214 MiB)
+  W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+  MTP run, all requests incl. warm-up: draft acceptance 5038 accepted / 5851 generated = 0.861
+
+Not used: concurrency 4. A first attempt with -np 4 --kv-unified stalled (some requests at about 1 tok/s for minutes, no other GPU process seen) and was stopped.
+
+Conditions: a shared Linux machine (other users logged in; load average about 4 to 9 before the runs, from uptime). GPU processes were not logged during the published runs; during the stopped concurrency-4 attempt, llama-server was the only GPU process.
+
+Note: line 1 of each speed.py .log ("Same Mac, one engine loaded at a time ...") is speed.py's fixed banner, kept verbatim.

@@ -1,0 +1,10 @@
+Same Mac, one engine loaded at a time, the same model file, prompts and settings: stop each server before the next starts.
+Mac17,8 Apple M5 Pro
+splash: http://127.0.0.1:8000/v1 model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+| engine | case | c | ok | prompt tok | cached | output tok | TTFT ms | prefill tok/s | decode tok/s | aggregate tok/s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| splash | short | 1 | 16/16 | 206 | 0 | 412 | 145 | - | 208.3 ± 5.5 | - |
+| splash | short | 4 | 16/16 | 206 | 0 | 428 | 191 | - | 107.7 ± 5.0 | 350.7 |
+| splash | long | 1 | 3/3 | 33,171 | 0 | 128 | 13,666 | 2,427 | 148.0 ± 3.6 | - |
+| splash | long replay | 1 | 3/3 | 33,171 | 33,152 | 128 | 42 | - | 148.2 ± 2.8 | - |
+wrote ~/splash-speed-qwen4-2026-12-16.json
